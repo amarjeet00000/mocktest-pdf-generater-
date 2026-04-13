@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@300;400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -28,7 +28,7 @@
       --theme-gradient:linear-gradient(135deg,#3f57c4,#4f66d4);
 
       --font-ui:'Inter',sans-serif;
-      --font-content:'Kalam','Noto Sans Devanagari',sans-serif;
+      --font-content:'Kalam',sans-serif;
     }
 
     *{box-sizing:border-box}
@@ -131,7 +131,7 @@
       max-width:1600px;
       margin:0 auto;
       display:grid;
-      grid-template-columns:380px 1fr;
+      grid-template-columns:390px 1fr;
       gap:24px;
       align-items:start;
     }
@@ -196,6 +196,18 @@
       background:#fff;
       border-color:var(--theme-main);
       box-shadow:0 0 0 4px var(--theme-light);
+    }
+
+    .help-chip{
+      margin-top:8px;
+      display:inline-block;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      color:#475569;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:700;
     }
 
     .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -588,6 +600,18 @@
       line-height:1.35;
     }
 
+    .template-note{
+      margin-bottom:8px;
+      padding:8px 12px;
+      background:var(--theme-light);
+      color:var(--theme-main);
+      border-radius:10px;
+      font-size:12px;
+      font-weight:800;
+      font-family:var(--font-ui);
+      border:1px solid rgba(0,0,0,.05);
+    }
+
     .table-page-wrap{
       flex:1;
       overflow:hidden;
@@ -666,7 +690,79 @@
     .opt-line:nth-child(3){background:#ecfeff;color:#0f766e}
     .opt-line:nth-child(4){background:#fdf2f8;color:#be185d}
 
-    .explanation-page-box{
+    .q-card-list{
+      flex:1;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .q-card{
+      border:1.5px solid #dbe3f0;
+      border-left:6px solid var(--theme-main);
+      border-radius:12px;
+      padding:10px 12px;
+      background:linear-gradient(135deg,#fff,var(--theme-light));
+      box-shadow:0 2px 6px rgba(0,0,0,.04);
+      font-family:var(--font-content);
+    }
+
+    .q-card-head{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:8px;
+      font-family:var(--font-ui);
+    }
+
+    .q-badge{
+      background:var(--theme-gradient);
+      color:#fff;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+    }
+
+    .q-tag{
+      background:#fff;
+      color:var(--theme-main);
+      border:1px solid var(--theme-light);
+      padding:3px 8px;
+      border-radius:999px;
+      font-size:10px;
+      font-weight:800;
+    }
+
+    .q-text{
+      color:#1f2937;
+      font-size:15px;
+      font-weight:800;
+      line-height:1.45;
+      margin-bottom:8px;
+    }
+
+    .q-opts{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+    }
+
+    .q-opt{
+      padding:6px 8px;
+      border-radius:8px;
+      font-size:13px;
+      line-height:1.3;
+      font-weight:700;
+    }
+
+    .q-opt:nth-child(1){background:#fff7ed;color:#c2410c}
+    .q-opt:nth-child(2){background:#eff6ff;color:#1d4ed8}
+    .q-opt:nth-child(3){background:#ecfeff;color:#0f766e}
+    .q-opt:nth-child(4){background:#fdf2f8;color:#be185d}
+
+    .answer-page-wrap{
       flex:1;
       overflow:hidden;
       background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);
@@ -675,16 +771,16 @@
       padding:14px;
     }
 
-    .exp-item{
+    .answer-item{
       border-bottom:1px dashed #cfd8e3;
       padding:10px 0;
       font-family:var(--font-content);
       background:linear-gradient(90deg,rgba(63,87,196,.03),transparent);
       border-radius:8px;
     }
-    .exp-item:last-child{border-bottom:none}
+    .answer-item:last-child{border-bottom:none}
 
-    .exp-qno{
+    .answer-qno{
       color:#3049b8;
       font-weight:900;
       margin-bottom:6px;
@@ -692,7 +788,7 @@
       font-family:var(--font-content);
     }
 
-    .exp-ans{
+    .answer-correct{
       font-weight:900;
       color:#0f766e;
       margin-bottom:6px;
@@ -700,12 +796,25 @@
       font-family:var(--font-content);
     }
 
-    .exp-text{
+    .answer-text{
       color:#374151;
       line-height:1.55;
       font-size:13px;
       font-weight:700;
       font-family:var(--font-content);
+    }
+
+    .highlight-word{
+      color:var(--theme-main);
+      font-weight:900;
+      background:rgba(0,0,0,.03);
+      padding:0 3px;
+      border-radius:4px;
+    }
+
+    .theme-bw .highlight-word{
+      color:#000;
+      text-decoration:underline;
     }
 
     .page-footer{
@@ -726,16 +835,6 @@
       font-family:var(--font-ui);
     }
 
-    #staging-area{
-      position:absolute;
-      left:-9999px;
-      top:0;
-      width:210mm;
-      visibility:hidden;
-      pointer-events:none;
-      z-index:-10;
-    }
-
     .hidden-download-stage{
       position:absolute;
       left:-9999px;
@@ -747,19 +846,6 @@
       pointer-events:none;
       visibility:visible !important;
       display:block !important;
-    }
-
-    .highlight-word{
-      color:var(--theme-main);
-      font-weight:900;
-      background:rgba(0,0,0,.03);
-      padding:0 3px;
-      border-radius:4px;
-    }
-
-    .theme-bw .highlight-word{
-      color:#000;
-      text-decoration:underline;
     }
 
     @media print{
@@ -795,7 +881,9 @@
       .cover-badge,
       .cover-diagonal,
       .mcq-table .col-ans,
-      .opt-line{
+      .opt-line,
+      .q-opt,
+      .q-badge{
         -webkit-print-color-adjust:exact !important;
         print-color-adjust:exact !important;
       }
@@ -813,7 +901,7 @@
     <div>
       <h1 class="app-title">Premium PDF Studio</h1>
     </div>
-    <div class="app-subtitle">Kalam Font + Colorful + Watermark + Page QR</div>
+    <div class="app-subtitle">JSON + CSV + 2 Templates</div>
   </div>
 
   <div class="workspace">
@@ -821,12 +909,25 @@
       <div class="panel-section">
         <h2 class="section-title">Data Source</h2>
         <div class="field">
-          <label>Upload JSON</label>
-          <input type="file" id="jsonFileInput" accept=".json" />
+          <label>Upload JSON / CSV</label>
+          <input type="file" id="jsonFileInput" accept=".json,.csv,text/csv,application/json" />
+          <div class="help-chip">CSV header: q,a,b,c,d,ans,explanation</div>
         </div>
         <div class="btn-row">
           <button class="btn btn-tonal" onclick="downloadSampleJson()">JSON Format</button>
           <button class="btn btn-secondary" onclick="loadSampleData()">Load Demo</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title">Template</h2>
+        <div class="field">
+          <label>Choose Template</label>
+          <select id="templateSelect">
+            <option value="table" selected>Template 1 - Table Style</option>
+            <option value="cards">Template 2 - Color Cards + Last Answer Pages</option>
+          </select>
+          <div class="help-chip">Template 2 me last pages par correct answer + explanation aayega.</div>
         </div>
       </div>
 
@@ -845,7 +946,7 @@
           <input type="text" id="chapterInput" value="कार्बन एवं उसके यौगिक" />
         </div>
         <div class="field">
-          <label>App / Brand Name</label>
+          <label>App Name</label>
           <input type="text" id="brandInput" value="Class 10 12 Mock Test NCERT App" />
         </div>
         <div class="field">
@@ -855,7 +956,16 @@
       </div>
 
       <div class="panel-section">
-        <h2 class="section-title">Theme & QR</h2>
+        <h2 class="section-title">Play Store Search</h2>
+        <div class="field">
+          <label>Play Store Search Text</label>
+          <input type="text" id="searchInput" value="Class 10 12 Mock Test NCERT App" />
+          <div class="help-chip">QR automatically isi search text se banega.</div>
+        </div>
+        <div class="field">
+          <label>Short Summary</label>
+          <textarea id="summaryInput">Board exam preparation ke liye chapter-wise MCQ, notes, PYQ aur practice set. Scan karke Play Store par app search karein.</textarea>
+        </div>
         <div class="field">
           <label>Select Theme</label>
           <select id="themeSelect">
@@ -866,18 +976,6 @@
             <option value="rose">Rose</option>
             <option value="bw">Black & White</option>
           </select>
-        </div>
-        <div class="field">
-          <label>Play Store Keyword</label>
-          <input type="text" id="searchInput" value="Mock Test NCERT" />
-        </div>
-        <div class="field">
-          <label>App URL (For QR)</label>
-          <input type="text" id="downloadUrlInput" value="https://play.google.com/store" />
-        </div>
-        <div class="field">
-          <label>Short Summary</label>
-          <textarea id="summaryInput">Board exam preparation ke liye chapter-wise MCQ, notes, PYQ aur practice set. Scan karke app download karein.</textarea>
         </div>
       </div>
 
@@ -903,17 +1001,27 @@
       <div id="pdf-wrapper">
         <div class="empty-state">
           <h2>No Data Loaded 🚀</h2>
-          <p>Upload a JSON file or click “Load Demo” to start generating the PDF.</p>
+          <p>Upload a JSON/CSV file or click “Load Demo” to start generating the PDF.</p>
         </div>
       </div>
     </section>
   </div>
 
-  <div id="staging-area"></div>
   <div id="download-stage" class="hidden-download-stage"></div>
   <div id="toast" class="toast">Success</div>
 
   <script>
+    const DEFAULTS = {
+      className: '10',
+      subject: 'विज्ञान',
+      chapter: 'कार्बन एवं उसके यौगिक',
+      brand: 'Class 10 12 Mock Test NCERT App',
+      setName: '100 महत्वपूर्ण बहुविकल्पीय प्रश्न (MCQs)',
+      summary: 'Board exam preparation ke liye chapter-wise MCQ, notes, PYQ aur practice set. Scan karke Play Store par app search karein.',
+      theme: 'blue',
+      template: 'table'
+    };
+
     const jsonInput = document.getElementById('jsonFileInput');
     const pdfWrapper = document.getElementById('pdf-wrapper');
     const statsChip = document.getElementById('statsChip');
@@ -945,17 +1053,26 @@
       return String(value).replace(/\*\*(.*?)\*\*/g, '$1').trim();
     }
 
+    function buildPlayStoreSearchUrl(searchText) {
+      const q = encodeURIComponent((searchText || DEFAULTS.brand).trim());
+      return `https://play.google.com/store/apps/details?id=com.amarjeet.academy&pcampaignid=web_share`;
+    }
+
     function getMeta() {
+      const brand = document.getElementById('brandInput').value.trim() || DEFAULTS.brand;
+      const searchText = document.getElementById('searchInput').value.trim() || brand;
+
       return {
-        className: document.getElementById('classInput').value.trim() || '10',
-        subject: document.getElementById('subjectInput').value.trim() || 'विषय',
-        chapter: document.getElementById('chapterInput').value.trim() || 'अध्याय',
-        brand: document.getElementById('brandInput').value.trim() || 'Mock Test App',
-        searchText: document.getElementById('searchInput').value.trim() || 'Mock Test',
-        setName: document.getElementById('setInput').value.trim() || 'Practice Set',
-        theme: document.getElementById('themeSelect').value,
-        downloadUrl: document.getElementById('downloadUrlInput').value.trim() || 'https://play.google.com/store',
-        summaryText: document.getElementById('summaryInput').value.trim() || 'Board exam preparation material'
+        className: document.getElementById('classInput').value.trim() || DEFAULTS.className,
+        subject: document.getElementById('subjectInput').value.trim() || DEFAULTS.subject,
+        chapter: document.getElementById('chapterInput').value.trim() || DEFAULTS.chapter,
+        brand: brand,
+        searchText: searchText,
+        setName: document.getElementById('setInput').value.trim() || DEFAULTS.setName,
+        theme: document.getElementById('themeSelect').value || DEFAULTS.theme,
+        template: document.getElementById('templateSelect').value || DEFAULTS.template,
+        summaryText: document.getElementById('summaryInput').value.trim() || DEFAULTS.summary,
+        playStoreUrl: buildPlayStoreSearchUrl(searchText)
       };
     }
 
@@ -1015,6 +1132,10 @@
       const page = document.createElement('div');
       page.className = 'a4-page cover-page';
 
+      const templateText = meta.template === 'table'
+        ? 'Template 1 - Table Style'
+        : 'Template 2 - Color Cards + Last Answer Pages';
+
       page.innerHTML = `
         ${createWatermarkHtml(meta)}
         <div class="cover-shape-1"></div>
@@ -1043,8 +1164,8 @@
                 <p>${totalQuestions}</p>
               </div>
               <div class="info-card">
-                <h3>Search Keyword</h3>
-                <p>${safe(meta.searchText)}</p>
+                <h3>Template</h3>
+                <p>${safe(templateText)}</p>
               </div>
             </div>
 
@@ -1052,9 +1173,9 @@
               <h3>इस PDF में क्या मिलेगा</h3>
               <ol class="toc-list">
                 <li>Chapter-wise important MCQs</li>
-                <li>Table format me question + options + correct answer</li>
-                <li>Last page me explanation / व्याख्या</li>
+                <li>JSON aur CSV dono support</li>
                 <li>Har page par QR code</li>
+                <li>Template 2 me last pages par correct answer + explanation</li>
               </ol>
             </div>
           </div>
@@ -1066,7 +1187,7 @@
             </div>
             <div class="cover-qr-wrap">
               <div id="cover-qr-placeholder"></div>
-              <div class="qr-note">Scan karke app open/download karein</div>
+              <div class="qr-note">Scan karke Play Store me app search karein</div>
             </div>
           </div>
         </div>
@@ -1084,10 +1205,11 @@
 
         <div class="page-qr-box">
           <div class="page-qr" id="page-qr-${pageNo}"></div>
-          <div class="page-qr-label">Scan App</div>
+          <div class="page-qr-label">Play Store</div>
         </div>
 
         <div class="page-content">
+          <div class="template-note">Template 1 - Table Style</div>
           <div class="page-heading-bar">
             अध्याय: ${safe(meta.chapter)} - ${safe(meta.setName)}
           </div>
@@ -1109,7 +1231,7 @@
           </div>
 
           <div class="page-footer">
-            <span>Download App - ${safe(meta.brand)} | पृष्ठ ${pageNo}</span>
+            <span>Play Store Search - ${safe(meta.searchText)} | पृष्ठ ${pageNo}</span>
             <span>Page ${pageNo}</span>
           </div>
         </div>
@@ -1134,7 +1256,7 @@
       `;
     }
 
-    function createExplanationPage(meta, pageNo, explanationHtml) {
+    function createCardQuestionPage(meta, pageNo, cardsHtml) {
       const page = document.createElement('div');
       page.className = 'a4-page';
 
@@ -1143,20 +1265,21 @@
 
         <div class="page-qr-box">
           <div class="page-qr" id="page-qr-${pageNo}"></div>
-          <div class="page-qr-label">Scan App</div>
+          <div class="page-qr-label">Play Store</div>
         </div>
 
         <div class="page-content">
+          <div class="template-note">Template 2 - Color Cards</div>
           <div class="page-heading-bar">
-            उत्तर व्याख्या / Explanation
+            अध्याय: ${safe(meta.chapter)} - ${safe(meta.setName)}
           </div>
 
-          <div class="explanation-page-box">
-            ${explanationHtml}
+          <div class="q-card-list">
+            ${cardsHtml}
           </div>
 
           <div class="page-footer">
-            <span>Download App - ${safe(meta.brand)} | Explanation</span>
+            <span>Play Store Search - ${safe(meta.searchText)} | पृष्ठ ${pageNo}</span>
             <span>Page ${pageNo}</span>
           </div>
         </div>
@@ -1165,43 +1288,88 @@
       return page;
     }
 
-    function createExplanationItem(item, index) {
+    function createQuestionCard(item, index) {
+      return `
+        <div class="q-card">
+          <div class="q-card-head">
+            <span class="q-badge">Q ${index + 1}</span>
+            <span class="q-tag">MCQ</span>
+          </div>
+          <div class="q-text">${safe(item.q || '')}</div>
+          <div class="q-opts">
+            <div class="q-opt">(1) ${safe(item.a || '')}</div>
+            <div class="q-opt">(2) ${safe(item.b || '')}</div>
+            <div class="q-opt">(3) ${safe(item.c || '')}</div>
+            <div class="q-opt">(4) ${safe(item.d || '')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createAnswerPage(meta, pageNo, answersHtml) {
+      const page = document.createElement('div');
+      page.className = 'a4-page';
+
+      page.innerHTML = `
+        ${createWatermarkHtml(meta)}
+
+        <div class="page-qr-box">
+          <div class="page-qr" id="page-qr-${pageNo}"></div>
+          <div class="page-qr-label">Play Store</div>
+        </div>
+
+        <div class="page-content">
+          <div class="template-note">Template 2 - Last Answer Pages</div>
+          <div class="page-heading-bar">
+            Correct Answer + Explanation
+          </div>
+
+          <div class="answer-page-wrap">
+            ${answersHtml}
+          </div>
+
+          <div class="page-footer">
+            <span>Play Store Search - ${safe(meta.searchText)} | Answer Page</span>
+            <span>Page ${pageNo}</span>
+          </div>
+        </div>
+      `;
+
+      return page;
+    }
+
+    function createAnswerItem(item, index) {
       const exp = item.explanation && String(item.explanation).trim()
         ? item.explanation
         : 'इस प्रश्न की व्याख्या उपलब्ध नहीं है।';
 
       return `
-        <div class="exp-item">
-          <div class="exp-qno">प्रश्न ${index + 1}</div>
-          <div class="exp-ans">सही उत्तर: ${getCorrectAnswerText(item)}</div>
-          <div class="exp-text">${safe(exp)}</div>
+        <div class="answer-item">
+          <div class="answer-qno">प्रश्न ${index + 1}</div>
+          <div class="answer-correct">सही उत्तर: ${getCorrectAnswerText(item)}</div>
+          <div class="answer-text">${safe(exp)}</div>
         </div>
       `;
     }
 
-    function mountCoverQr(wrapper, url) {
-      const qrBox = wrapper.querySelector('#cover-qr-placeholder');
-      if (!qrBox) return;
-
-      qrBox.innerHTML = '';
-      new QRCode(qrBox, {
-        text: url || 'https://play.google.com/store',
-        width: 80,
-        height: 80,
+    function mountQr(target, text, size) {
+      if (!target) return;
+      target.innerHTML = '';
+      new QRCode(target, {
+        text: text,
+        width: size,
+        height: size,
         correctLevel: QRCode.CorrectLevel.H
       });
     }
 
+    function mountCoverQr(wrapper, url) {
+      mountQr(wrapper.querySelector('#cover-qr-placeholder'), url, 80);
+    }
+
     function mountAllPageQrs(wrapper, url) {
-      const qrNodes = wrapper.querySelectorAll('.page-qr');
-      qrNodes.forEach(node => {
-        node.innerHTML = '';
-        new QRCode(node, {
-          text: url || 'https://play.google.com/store',
-          width: 46,
-          height: 46,
-          correctLevel: QRCode.CorrectLevel.H
-        });
+      wrapper.querySelectorAll('.page-qr').forEach(node => {
+        mountQr(node, url, 46);
       });
     }
 
@@ -1218,6 +1386,63 @@
       return root;
     }
 
+    function normalizeItem(raw) {
+      return {
+        q: raw.q ?? raw.question ?? raw.Question ?? '',
+        a: raw.a ?? raw.optionA ?? raw.A ?? raw['Option A'] ?? '',
+        b: raw.b ?? raw.optionB ?? raw.B ?? raw['Option B'] ?? '',
+        c: raw.c ?? raw.optionC ?? raw.C ?? raw['Option C'] ?? '',
+        d: raw.d ?? raw.optionD ?? raw.D ?? raw['Option D'] ?? '',
+        ans: raw.ans ?? raw.answer ?? raw.Answer ?? raw.correct ?? '',
+        explanation: raw.explanation ?? raw.Explanation ?? raw.exp ?? ''
+      };
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        const next = line[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          current += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+
+      result.push(current);
+      return result.map(v => v.trim());
+    }
+
+    function parseCSV(text) {
+      const lines = text.replace(/\r/g, '').split('\n').filter(line => line.trim() !== '');
+      if (!lines.length) return [];
+
+      const headers = parseCSVLine(lines[0]).map(h => h.trim());
+      const rows = [];
+
+      for (let i = 1; i < lines.length; i++) {
+        const values = parseCSVLine(lines[i]);
+        const obj = {};
+        headers.forEach((header, idx) => {
+          obj[header] = values[idx] ?? '';
+        });
+        rows.push(normalizeItem(obj));
+      }
+
+      return rows;
+    }
+
     async function renderPages(data, wrapper) {
       try {
         wrapper.innerHTML = '';
@@ -1226,7 +1451,7 @@
           wrapper.innerHTML = `
             <div class="empty-state">
               <h2>No Questions Found</h2>
-              <p>JSON format check karein.</p>
+              <p>JSON/CSV format check karein.</p>
             </div>
           `;
           return;
@@ -1235,88 +1460,151 @@
         const meta = getMeta();
         applyTheme(meta.theme);
 
-        const contentPages = [];
+        const pages = [];
 
         const coverPage = createCoverPage(meta, data.length);
         wrapper.appendChild(coverPage);
-        contentPages.push(coverPage);
-        mountCoverQr(coverPage, meta.downloadUrl);
+        pages.push(coverPage);
+        mountCoverQr(coverPage, meta.playStoreUrl);
 
         let pageNo = 2;
-        const tempRoot = createTempMeasureRoot();
-        let currentRows = '';
 
-        for (let i = 0; i < data.length; i++) {
-          const trialRows = currentRows + createQuestionRow(data[i], i);
-          const trialPage = createTableQuestionPage(meta, pageNo, trialRows);
+        if (meta.template === 'table') {
+          const tempRoot = createTempMeasureRoot();
+          let currentRows = '';
 
-          tempRoot.innerHTML = '';
-          tempRoot.appendChild(trialPage);
+          for (let i = 0; i < data.length; i++) {
+            const trialRows = currentRows + createQuestionRow(data[i], i);
+            const trialPage = createTableQuestionPage(meta, pageNo, trialRows);
 
-          const tableWrap = trialPage.querySelector('.table-page-wrap');
+            tempRoot.innerHTML = '';
+            tempRoot.appendChild(trialPage);
 
-          if (tableWrap.scrollHeight > tableWrap.clientHeight + 2 && currentRows !== '') {
+            const tableWrap = trialPage.querySelector('.table-page-wrap');
+
+            if (tableWrap.scrollHeight > tableWrap.clientHeight + 2 && currentRows !== '') {
+              const finalPage = createTableQuestionPage(meta, pageNo, currentRows);
+              wrapper.appendChild(finalPage);
+              pages.push(finalPage);
+              pageNo++;
+              currentRows = createQuestionRow(data[i], i);
+            } else {
+              currentRows = trialRows;
+            }
+          }
+
+          if (currentRows) {
             const finalPage = createTableQuestionPage(meta, pageNo, currentRows);
             wrapper.appendChild(finalPage);
-            contentPages.push(finalPage);
-
+            pages.push(finalPage);
             pageNo++;
-            currentRows = createQuestionRow(data[i], i);
-          } else {
-            currentRows = trialRows;
           }
-        }
 
-        if (currentRows) {
-          const finalPage = createTableQuestionPage(meta, pageNo, currentRows);
-          wrapper.appendChild(finalPage);
-          contentPages.push(finalPage);
-          pageNo++;
-        }
+          const expTempRoot = createTempMeasureRoot();
+          let expCurrent = '';
 
-        const expTempRoot = createTempMeasureRoot();
-        let expCurrent = '';
+          for (let i = 0; i < data.length; i++) {
+            const trialExp = expCurrent + createAnswerItem(data[i], i);
+            const trialExpPage = createAnswerPage(meta, pageNo, trialExp);
 
-        for (let i = 0; i < data.length; i++) {
-          const trialExp = expCurrent + createExplanationItem(data[i], i);
-          const trialExpPage = createExplanationPage(meta, pageNo, trialExp);
+            expTempRoot.innerHTML = '';
+            expTempRoot.appendChild(trialExpPage);
 
-          expTempRoot.innerHTML = '';
-          expTempRoot.appendChild(trialExpPage);
+            const expBox = trialExpPage.querySelector('.answer-page-wrap');
 
-          const expBox = trialExpPage.querySelector('.explanation-page-box');
+            if (expBox.scrollHeight > expBox.clientHeight + 2 && expCurrent !== '') {
+              const finalExpPage = createAnswerPage(meta, pageNo, expCurrent);
+              wrapper.appendChild(finalExpPage);
+              pages.push(finalExpPage);
+              pageNo++;
+              expCurrent = createAnswerItem(data[i], i);
+            } else {
+              expCurrent = trialExp;
+            }
+          }
 
-          if (expBox.scrollHeight > expBox.clientHeight + 2 && expCurrent !== '') {
-            const finalExpPage = createExplanationPage(meta, pageNo, expCurrent);
+          if (expCurrent) {
+            const finalExpPage = createAnswerPage(meta, pageNo, expCurrent);
             wrapper.appendChild(finalExpPage);
-            contentPages.push(finalExpPage);
-
-            pageNo++;
-            expCurrent = createExplanationItem(data[i], i);
-          } else {
-            expCurrent = trialExp;
+            pages.push(finalExpPage);
           }
+
+          document.body.removeChild(tempRoot);
+          document.body.removeChild(expTempRoot);
+        } else {
+          const tempRoot = createTempMeasureRoot();
+          let currentCards = '';
+
+          for (let i = 0; i < data.length; i++) {
+            const trialCards = currentCards + createQuestionCard(data[i], i);
+            const trialPage = createCardQuestionPage(meta, pageNo, trialCards);
+
+            tempRoot.innerHTML = '';
+            tempRoot.appendChild(trialPage);
+
+            const cardWrap = trialPage.querySelector('.q-card-list');
+
+            if (cardWrap.scrollHeight > cardWrap.clientHeight + 2 && currentCards !== '') {
+              const finalPage = createCardQuestionPage(meta, pageNo, currentCards);
+              wrapper.appendChild(finalPage);
+              pages.push(finalPage);
+              pageNo++;
+              currentCards = createQuestionCard(data[i], i);
+            } else {
+              currentCards = trialCards;
+            }
+          }
+
+          if (currentCards) {
+            const finalPage = createCardQuestionPage(meta, pageNo, currentCards);
+            wrapper.appendChild(finalPage);
+            pages.push(finalPage);
+            pageNo++;
+          }
+
+          const ansTempRoot = createTempMeasureRoot();
+          let ansCurrent = '';
+
+          for (let i = 0; i < data.length; i++) {
+            const trialAns = ansCurrent + createAnswerItem(data[i], i);
+            const trialAnsPage = createAnswerPage(meta, pageNo, trialAns);
+
+            ansTempRoot.innerHTML = '';
+            ansTempRoot.appendChild(trialAnsPage);
+
+            const ansBox = trialAnsPage.querySelector('.answer-page-wrap');
+
+            if (ansBox.scrollHeight > ansBox.clientHeight + 2 && ansCurrent !== '') {
+              const finalAnsPage = createAnswerPage(meta, pageNo, ansCurrent);
+              wrapper.appendChild(finalAnsPage);
+              pages.push(finalAnsPage);
+              pageNo++;
+              ansCurrent = createAnswerItem(data[i], i);
+            } else {
+              ansCurrent = trialAns;
+            }
+          }
+
+          if (ansCurrent) {
+            const finalAnsPage = createAnswerPage(meta, pageNo, ansCurrent);
+            wrapper.appendChild(finalAnsPage);
+            pages.push(finalAnsPage);
+          }
+
+          document.body.removeChild(tempRoot);
+          document.body.removeChild(ansTempRoot);
         }
 
-        if (expCurrent) {
-          const finalExpPage = createExplanationPage(meta, pageNo, expCurrent);
-          wrapper.appendChild(finalExpPage);
-          contentPages.push(finalExpPage);
-        }
-
-        document.body.removeChild(tempRoot);
-        document.body.removeChild(expTempRoot);
-
-        contentPages.forEach((page, idx) => {
+        pages.forEach((page, idx) => {
           const footer = page.querySelector('.page-footer span:last-child');
-          if (footer) footer.textContent = `Page ${idx + 1} of ${contentPages.length}`;
+          if (footer) footer.textContent = `Page ${idx + 1} of ${pages.length}`;
         });
 
-        mountAllPageQrs(wrapper, meta.downloadUrl);
+        mountAllPageQrs(wrapper, meta.playStoreUrl);
         statsChip.textContent = `${data.length} Questions`;
       } catch (e) {
         console.error(e);
-        alert('Render error. JSON format check karein.');
+        alert('Render error. JSON/CSV format check karein.');
       }
     }
 
@@ -1363,17 +1651,17 @@
           c: `विकल्प C ${i}`,
           d: `विकल्प D ${i}`,
           ans: (i % 4 === 0 ? 'A' : i % 4 === 1 ? 'B' : i % 4 === 2 ? 'C' : 'D'),
-          explanation: `यह प्रश्न ${i} की व्याख्या है। यहाँ detailed explanation diya gaya hai taaki last explanation pages me sab show ho.`
+          explanation: `यह प्रश्न ${i} की व्याख्या है। यहाँ detailed explanation diya gaya hai taaki last answer pages me sab show ho.`
         });
       }
 
-      uploadedData = sample;
+      uploadedData = sample.map(normalizeItem);
       renderPages(uploadedData, pdfWrapper);
       showToast('Demo Questions Loaded');
     }
 
     function downloadSampleJson() {
-      alert(`Format Needed:
+      alert(`JSON Format:
 [
   {
     "q": "Question text",
@@ -1384,29 +1672,48 @@
     "ans": "A",
     "explanation": "Detailed explanation"
   }
-]`);
+]
+
+CSV Header:
+q,a,b,c,d,ans,explanation`);
     }
 
     jsonInput.addEventListener('change', function(event) {
       const file = event.target.files[0];
       if (!file) return;
 
+      const isCSV = file.name.toLowerCase().endsWith('.csv') || file.type.includes('csv');
       const reader = new FileReader();
+
       reader.onload = function(e) {
         try {
-          const data = JSON.parse(e.target.result);
+          const rawText = e.target.result;
+          let data = [];
 
-          if (!Array.isArray(data)) {
-            alert('Invalid Format: JSON array hona chahiye.');
+          if (isCSV) {
+            data = parseCSV(rawText);
+          } else {
+            const parsed = JSON.parse(rawText);
+            if (!Array.isArray(parsed)) {
+              alert('Invalid JSON: array hona chahiye.');
+              return;
+            }
+            data = parsed.map(normalizeItem);
+          }
+
+          data = data.filter(item => plainText(item.q) !== '');
+
+          if (!data.length) {
+            alert('No valid questions found.');
             return;
           }
 
           uploadedData = data;
           renderPages(uploadedData, pdfWrapper);
-          showToast('JSON Loaded Successfully');
+          showToast(isCSV ? 'CSV Loaded Successfully' : 'JSON Loaded Successfully');
         } catch (err) {
           console.error(err);
-          alert('JSON Error: ' + err.message);
+          alert('File Error: ' + err.message);
         }
       };
 
@@ -1421,12 +1728,23 @@
       'searchInput',
       'setInput',
       'themeSelect',
-      'downloadUrlInput',
-      'summaryInput'
+      'summaryInput',
+      'templateSelect'
     ].forEach(id => {
       document.getElementById(id).addEventListener('change', () => {
         if (uploadedData.length) renderPages(uploadedData, pdfWrapper);
       });
+    });
+
+    document.getElementById('brandInput').addEventListener('input', () => {
+      const searchInput = document.getElementById('searchInput');
+      if (!searchInput.dataset.userEdited || searchInput.value.trim() === '' || searchInput.value === DEFAULTS.brand) {
+        searchInput.value = document.getElementById('brandInput').value.trim();
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', () => {
+      document.getElementById('searchInput').dataset.userEdited = '1';
     });
 
     async function printPDF() {
@@ -1456,9 +1774,12 @@
       await renderPages(uploadedData, downloadStage);
       await new Promise(resolve => setTimeout(resolve, 350));
 
+      const meta = getMeta();
+      const safeName = plainText(meta.chapter || 'MCQ_Set').replace(/[\\/:*?"<>|]+/g, '').trim() || 'MCQ_Set';
+
       const opt = {
         margin: 0,
-        filename: 'Premium_Table_MCQ_PDF.pdf',
+        filename: `${safeName}.pdf`,
         image: { type: 'jpeg', quality: 1 },
         html2canvas: {
           scale: 2,
