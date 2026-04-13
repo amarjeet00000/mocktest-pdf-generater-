@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium MCQ PDF Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Vibrant Material Design Variables */
+    :root {
+      --google-blue: #1a73e8; --google-blue-hover: #1765cc; --google-blue-light: #e8f0fe;
+      --surface-bg: #f0f4f8; --surface-card: #ffffff; --text-main: #202124; --text-muted: #5f6368;
+      --border-color: #dadce0;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+      
+      /* Active PDF Theme Colors (Default) */
+      --theme-main: #1a73e8; 
+      --theme-light: #e8f0fe;
+      --theme-gradient: linear-gradient(135deg, #1a73e8, #4285f4);
+      
+      /* Fonts */
+      --font-ui: 'Inter', sans-serif;
+      --font-content: 'Kalam', cursive, sans-serif;
+    }
+
+    /* DYNAMIC BLOCK THEMES (For Rainbow & B&W Effects) */
+    .theme-blue { --theme-main: #1a73e8; --theme-light: #e8f0fe; --theme-gradient: linear-gradient(135deg, #1a73e8, #4285f4); }
+    .theme-purple { --theme-main: #9334e6; --theme-light: #f3e8fd; --theme-gradient: linear-gradient(135deg, #9334e6, #a142f4); }
+    .theme-green { --theme-main: #0d9488; --theme-light: #ccfbf1; --theme-gradient: linear-gradient(135deg, #0d9488, #14b8a6); }
+    .theme-orange { --theme-main: #ea580c; --theme-light: #ffedd5; --theme-gradient: linear-gradient(135deg, #ea580c, #f97316); }
+    .theme-rose { --theme-main: #e11d48; --theme-light: #ffe4e6; --theme-gradient: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .theme-bw { --theme-main: #374151; --theme-light: #f3f4f6; --theme-gradient: linear-gradient(135deg, #4b5563, #1f2937); }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0; background: var(--surface-bg); color: var(--text-main);
+      font-family: var(--font-ui);
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+    }
+    body { padding: 20px; }
+
+    /* --- HIGHLIGHTED WORD STYLE (For **word**) --- */
+    .highlight-word {
+      color: var(--theme-main);
+      font-weight: 900;
+      font-family: var(--font-ui);
+      background: rgba(0,0,0,0.03);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .theme-bw .highlight-word {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    /* --- APP HEADER --- */
+    .app-header {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa); border-bottom: 2px solid var(--theme-main);
+      padding: 16px 24px; display: flex; align-items: center; border-radius: 16px;
+      margin-bottom: 24px; max-width: 1600px; margin-left: auto; margin-right: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .app-logo {
+      width: 44px; height: 44px; background: var(--theme-gradient); color: white;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: bold; margin-right: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .app-title { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.5px; color: #1f2937; }
+    .app-subtitle { font-size: 14px; color: var(--theme-main); margin-left: auto; font-weight: 600; background: var(--theme-light); padding: 6px 12px; border-radius: 20px;}
+
+    /* --- LAYOUT --- */
+    .workspace {
+      display: grid; grid-template-columns: 380px 1fr; gap: 24px;
+      max-width: 1600px; margin: 0 auto; align-items: start;
+    }
+
+    /* --- SIDEBAR PANEL --- */
+    .panel {
+      background: var(--surface-card); border-radius: 16px; border: 1px solid var(--border-color);
+      max-height: calc(100vh - 120px); overflow-y: auto; box-shadow: var(--shadow-sm);
+    }
+    .panel-section { padding: 20px 24px; border-bottom: 1px solid var(--border-color); }
+    .panel-section:last-child { border-bottom: none; }
+    .section-title { font-size: 14px; font-weight: 800; color: var(--theme-main); margin: 0 0 16px 0; text-transform: uppercase; letter-spacing: 0.5px;}
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #374151;}
+    .field input, .field select, .field textarea {
+      width: 100%; border: 2px solid #e5e7eb; border-radius: 8px;
+      padding: 10px 14px; font-size: 14px; font-family: var(--font-ui); transition: all 0.2s ease; background: #f9fafb;
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--theme-main); outline: none; background: #fff; box-shadow: 0 0 0 4px var(--theme-light);
+    }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .btn {
+      border: none; border-radius: 8px; padding: 12px 16px; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-ui);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--theme-gradient); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+    .btn-secondary { background: #fff; color: var(--theme-main); border: 2px solid var(--theme-light); }
+    .btn-secondary:hover { background: var(--theme-light); }
+    .btn-tonal { background: #f3f4f6; color: #4b5563; }
+    .btn-tonal:hover { background: #e5e7eb; }
+
+    /* --- PREVIEW AREA --- */
+    .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: #fff; padding: 16px 24px; border-radius: 16px; box-shadow: var(--shadow-sm);}
+    .preview-title { font-size: 20px; font-weight: 800; margin: 0; color: #1f2937;}
+    .stats-chip { background: var(--theme-light); color: var(--theme-main); padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 800; }
+    #pdf-wrapper { display: flex; flex-direction: column; gap: 24px; align-items: center; padding-bottom: 40px; }
+
+    /* --- TOAST NOTIFICATION --- */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: #1f2937; color: #fff; padding: 14px 28px; border-radius: 99px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 1000;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* --- STRICT A4 PDF LAYOUT --- */
+    .a4-page {
+      width: 210mm; height: 297mm; background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; overflow: hidden;
+      page-break-after: always; flex-shrink: 0; display: flex; flex-direction: column;
+    }
+
+    /* COLORFUL COVER PAGE */
+    .cover-page { background: #ffffff; display: block; }
+    .cover-bg-shape { position: absolute; top: 0; right: 0; width: 500px; height: 500px; background: var(--theme-gradient); border-radius: 0 0 0 100%; opacity: 0.1; pointer-events: none; }
+    .cover-bg-shape2 { position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: var(--theme-main); border-radius: 50%; opacity: 0.05; pointer-events: none; }
+    .cover-content { position: relative; z-index: 2; height: 100%; padding: 30mm 20mm 20mm; display: flex; flex-direction: column; justify-content: space-between; }
+    
+    .cover-top { border-bottom: 4px solid var(--theme-light); padding-bottom: 24px; margin-bottom: 32px; }
+    .cover-label { display: inline-block; background: var(--theme-main); color: white; padding: 8px 16px; border-radius: 8px; font-weight: 800; font-size: 14px; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px;}
+    .cover-title { font-size: 46px; font-weight: 900; line-height: 1.1; margin: 0 0 16px 0; letter-spacing: -1px; color: #111827; text-transform: capitalize;}
+    .cover-subtitle { font-size: 20px; color: var(--theme-main); font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px;}
+    
+    .cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: auto; }
+    .info-card { background: #fff; border-radius: 16px; padding: 24px; border: 2px solid var(--theme-light); box-shadow: 0 4px 6px rgba(0,0,0,0.02);}
+    .info-card h3 { font-size: 14px; color: #6b7280; margin: 0 0 8px 0; text-transform: uppercase; font-weight: 800;}
+    .info-card p { font-size: 18px; font-weight: 800; margin: 0; color: #1f2937;}
+    
+    .toc-box { background: var(--theme-light); border-radius: 16px; padding: 24px; border-left: 6px solid var(--theme-main); }
+    .toc-box h3 { font-size: 18px; font-weight: 900; margin: 0 0 16px 0; color: var(--theme-main); }
+    .toc-list { margin: 0; padding-left: 20px; font-size: 15px; font-weight: 600; color: #374151; line-height: 2.2; }
+
+    .cover-footer { display: flex; justify-content: space-between; align-items: flex-end; background: #f9fafb; padding: 24px; border-radius: 16px; border: 2px dashed #e5e7eb;}
+    .qr-container { display: flex; align-items: center; gap: 20px; }
+    #cover-qr-placeholder { width: 100px; height: 100px; background: #fff; padding: 6px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .qr-text h4 { margin: 0 0 6px 0; font-size: 18px; font-weight: 800; color: #111827;}
+    .qr-text p { margin: 0; font-size: 14px; color: #4b5563; font-weight: 500;}
+
+    /* INNER PAGES - COLORFUL HEADERS WITH QR ON EVERY PAGE */
+    .watermark-box { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 70px; font-weight: 900; color: rgba(0,0,0,0.03); transform: rotate(-30deg); pointer-events: none; z-index: 1; text-align: center; line-height: 1.2;}
+    
+    .page-content {
+      position: relative; z-index: 2; padding: 12mm 12mm 20mm 12mm; 
+      height: calc(297mm - 10px); display: flex; flex-direction: column;
+    }
+    
+    .header-card { 
+      display: flex; justify-content: space-between; align-items: center; 
+      background: var(--theme-gradient); color: white;
+      padding: 10px 16px; margin-bottom: 12px; flex-shrink: 0; border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header-brand { display: flex; flex-direction: column; gap: 4px; max-width: 35%;}
+    .header-brand h2 { margin: 0; font-size: 18px; font-weight: 900; color: white; letter-spacing: -0.5px;}
+    .header-brand p { margin: 0; font-size: 10px; font-weight: 800; background: rgba(255,255,255,0.2); display:inline-block; padding: 3px 8px; border-radius: 6px; color: white; text-transform: uppercase; width: max-content;}
+    
+    .header-text { text-align: center; flex: 1; padding: 0 10px;}
+    .header-text h3 { margin: 0; font-size: 14px; font-weight: 800; color: white; }
+    .header-text p { margin: 3px 0 0; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.9); text-transform: uppercase; }
+    
+    .header-qr-box { display: flex; flex-direction: column; align-items: center; background: #ffffff; padding: 6px; border-radius: 8px; color: #111827; box-shadow: 0 2px 8px rgba(0,0,0,0.2); flex-shrink: 0;}
+    .page-qr-placeholder { width: 44px; height: 44px; }
+    .header-qr-box span { font-size: 8px; font-weight: 900; margin-top: 4px; text-transform: uppercase; color: var(--theme-main);}
+
+
+    .question-columns, .answer-columns { 
+      flex: 1; overflow: hidden; min-height: 0; 
+      display: flex; flex-direction: column; gap: 8px; 
+    }
+
+    /* COMPACT COLORFUL CONTENT BLOCKS (KALAM FONT) */
+    .mcq-block { 
+      padding: 12px; 
+      border: none; 
+      border-radius: 12px; 
+      background: linear-gradient(135deg, #ffffff 40%, var(--theme-light)); 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      width: 100%; 
+      word-break: break-word; 
+      flex-shrink: 0;
+      border-left: 6px solid var(--theme-main);
+      font-family: var(--font-content);
+      margin-bottom: 4px;
+    }
+
+    .q-top { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-family: var(--font-ui); } 
+    .q-num { 
+      font-size: 13px; font-weight: 900; background: var(--theme-gradient); 
+      color: #fff; padding: 4px 10px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .q-theme-badge { 
+      font-size: 10px; font-weight: 800; color: var(--theme-main); 
+      background: var(--theme-light); padding: 3px 8px; border-radius: 4px; text-transform: uppercase; 
+    }
+    
+    .question { font-size: 16px; font-weight: 800; line-height: 1.4; margin-bottom: 12px; color: #111827; }
+    
+    .q-image-box { margin-bottom: 8px; text-align: center; background: #ffffff; padding: 6px; border-radius: 8px; border: 1px dashed var(--theme-main); }
+    .q-image-box img { max-width: 100%; max-height: 80px; border-radius: 4px; }
+
+    .options { display: grid; gap: 8px; }
+    .options.double-col { grid-template-columns: 1fr 1fr; }
+    .options.single-col { grid-template-columns: 1fr; }
+    .option { 
+      font-size: 14px; line-height: 1.3; color: #1f2937; display: flex; gap: 10px; 
+      word-break: break-word; background: #ffffff; border: 1.5px solid var(--theme-light); 
+      padding: 8px 12px; border-radius: 8px; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .option b { 
+      background: var(--theme-gradient); color: #fff; font-family: var(--font-ui); 
+      font-size: 12px; padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); flex-shrink: 0;
+    }
+
+    /* DYNAMIC COLORFUL ANSWER KEY */
+    .ans-block { 
+      padding: 12px; border: 1.5px solid var(--theme-light); border-radius: 12px; 
+      background: linear-gradient(135deg, #ffffff 60%, var(--theme-light)); 
+      width: 100%; word-break: break-word; flex-shrink: 0;
+      border-left: 5px solid var(--theme-main);
+      font-family: var(--font-content);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+    .ans-top { display: flex; justify-content: space-between; border-bottom: 1.5px dashed var(--theme-main); padding-bottom: 8px; font-family: var(--font-ui); align-items: center;}
+    .ans-top b { color: var(--theme-main); font-size: 13px; font-weight: 800;}
+    .ans-text { color: #fff; font-weight: 800; background: var(--theme-gradient); padding: 4px 12px; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+    .exp-content { font-size: 15px; color: #1f2937; line-height: 1.5; font-weight: 600; margin-top: 10px; font-family: var(--font-ui);}
+
+    /* Page Footer */
+    .page-footer { position: absolute; bottom: 6mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: #9ca3af; border-top: 2px solid #f3f4f6; padding-top: 6px; z-index: 3; font-family: var(--font-ui);}
+    
+    /* COLORFUL END PAGE BRANDING */
+    .end-page-content {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px; position: relative; z-index: 2;
+    }
+    .end-page-bg { position: absolute; inset: 0; background: var(--theme-gradient); opacity: 0.05; pointer-events: none;}
+
+    /* HIDDEN STAGING AREA FOR PERFECT MEASUREMENTS */
+    #staging-area { position: absolute; left: -9999px; top: 0; width: 210mm; visibility: hidden; pointer-events: none; z-index: -10; }
+    .hidden-download-stage { position: absolute; left: -9999px; top: 0; width: 210mm; background: white; z-index: -1; opacity: 0; pointer-events: none; }
+    
+    .empty-state { width: 100%; text-align: center; padding: 80px 20px; background: #fff; border-radius: 16px; border: 2px dashed var(--theme-main); color: var(--text-muted); box-shadow: var(--shadow-sm);}
+
+    @media print {
+      html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      body * { visibility: hidden; }
+      #pdf-wrapper, #pdf-wrapper * { visibility: visible; }
+      #pdf-wrapper { position: absolute; left: 0; top: 0; width: 210mm; gap: 0 !important; }
+      .a4-page { margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; page-break-after: always; height: 297mm !important; }
+      .app-header, .panel, .preview-header { display: none !important; }
+      .cover-page, .notebook, .cover-bg-shape, .ans-text, .header-card, .ans-block, .q-num, .option b { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-header">
+    <div class="app-logo">✨</div>
+    <div><h1 class="app-title">Premium PDF Studio</h1></div>
+    <div class="app-subtitle">15 Questions Per Page (High Density)</div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel">
+      <div class="panel-section">
+        <h2 class="section-title">Data Source</h2>
+        <div class="field"><label>Upload JSON</label><input type="file" id="jsonFileInput" accept=".json" /></div>
+        <div class="btn-row">
+          <button class="btn btn-tonal" onclick="downloadSampleJson()">JSON Format</button>
+          <button class="btn btn-secondary" onclick="loadSampleData()">Load Demo (30 Qs)</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title">Document Details</h2>
+        <div class="field"><label>Class / Grade</label><input type="text" id="classInput" value="Class 10" /></div>
+        <div class="field"><label>Subject</label><input type="text" id="subjectInput" value="Science" /></div>
+        <div class="field"><label>Chapter Name</label><input type="text" id="chapterInput" value="Light: Reflection & Refraction" /></div>
+        <div class="field"><label>App / Brand Name</label><input type="text" id="brandInput" value="Mock Test for NCERT" /></div>
+        <div class="field"><label>Set Name</label><input type="text" id="setInput" value="Premium Practice Set" /></div>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title">Colorful Themes</h2>
+        <div class="field">
+          <label>Select PDF Theme</label>
+          <select id="themeSelect">
+            <option value="mix" selected>🌈 Mix All Colors (Rainbow)</option>
+            <option value="blue">Blue Ocean (Science)</option>
+            <option value="purple">Deep Purple (Math)</option>
+            <option value="green">Emerald Green (Biology)</option>
+            <option value="orange">Sunset Orange (History)</option>
+            <option value="rose">Rose Pink (Hindi)</option>
+            <option value="bw">⚫ Black & White (Print Friendly)</option>
+          </select>
+        </div>
+        <div class="field"><label>Play Store Keyword</label><input type="text" id="searchInput" value="Mock Test NCERT" /></div>
+        <div class="field"><label>App URL (For QR)</label><input type="text" id="downloadUrlInput" value="https://play.google.com/store" /></div>
+        <div class="field"><label>Short Summary</label><textarea id="summaryInput">Top quality handwritten style notes and questions for perfect board exam preparation.</textarea></div>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title">Final Actions</h2>
+        <div class="btn-row-3">
+          <button class="btn btn-secondary" onclick="renderCurrent()">Render</button>
+          <button class="btn btn-tonal" onclick="printPDF()">Print</button>
+          <button class="btn btn-primary" onclick="downloadPDF()">Export PDF</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="preview-wrap">
+      <div class="preview-header">
+        <h2 class="preview-title">Live A4 Document</h2>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div class="stats-chip" id="statsChip">0 Questions</div>
+          <button class="btn btn-primary" onclick="downloadPDF()">Download PDF</button>
+        </div>
+      </div>
+      <div id="pdf-wrapper"><div class="empty-state"><h2>No Data Loaded 🚀</h2><p>Upload a JSON file or click 'Load Demo' to start generating beautiful PDFs.</p></div></div>
+    </section>
+  </div>
+
+  <div id="staging-area"></div>
+  <div id="download-stage" class="hidden-download-stage"></div>
+  <div id="toast" class="toast">Success</div>
+
+  <script>
+    const jsonInput = document.getElementById('jsonFileInput');
+    const pdfWrapper = document.getElementById('pdf-wrapper');
+    const statsChip = document.getElementById('statsChip');
+    const downloadStage = document.getElementById('download-stage');
+    const stagingArea = document.getElementById('staging-area');
+    const toastEl = document.getElementById('toast');
+
+    let uploadedData = [];
+
+    // All available themes for mixing
+    const themeList = ['theme-blue', 'theme-purple', 'theme-green', 'theme-orange', 'theme-rose'];
+
+    function showToast(msg) {
+      toastEl.textContent = msg; toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 3000);
+    }
+
+    jsonInput.addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) { alert("Invalid Format: Must be a JSON array."); return; }
+          uploadedData = data; showToast("JSON Loaded Successfully"); renderPages(uploadedData, pdfWrapper);
+        } catch (err) { alert("JSON Error: " + err.message); }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    ['classInput', 'subjectInput', 'chapterInput', 'brandInput', 'searchInput', 'setInput', 'themeSelect', 'downloadUrlInput', 'summaryInput'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => { if (uploadedData.length) renderPages(uploadedData, pdfWrapper); });
+    });
+
+    // --- UPDATED SAFE FUNCTION WITH MARKDOWN BOLD SUPPORT ---
+    function safe(value) {
+      if (!value) return '';
+      // Step 1: Escape HTML to prevent injection
+      let str = String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      
+      // Step 2: Replace **word** with styled bold span
+      str = str.replace(/\*\*(.*?)\*\*/g, '<b class="highlight-word">$1</b>');
+      return str;
+    }
+    
+    function getMeta() {
+      return {
+        className: document.getElementById('classInput').value.trim() || '10',
+        subject: document.getElementById('subjectInput').value.trim() || 'Subject',
+        chapter: document.getElementById('chapterInput').value.trim() || 'Chapter',
+        brand: document.getElementById('brandInput').value.trim() || 'Mock Test for NCERT',
+        searchText: document.getElementById('searchInput').value.trim() || 'Mock Test',
+        setName: document.getElementById('setInput').value.trim() || 'Practice Set',
+        theme: document.getElementById('themeSelect').value,
+        downloadUrl: document.getElementById('downloadUrlInput').value.trim(),
+        summaryText: document.getElementById('summaryInput').value.trim()
+      };
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const themes = { 
+        blue: { main: '#1a73e8', light: '#e8f0fe', grad: 'linear-gradient(135deg, #1a73e8, #4285f4)' }, 
+        purple: { main: '#9334e6', light: '#f3e8fd', grad: 'linear-gradient(135deg, #9334e6, #a142f4)' }, 
+        green: { main: '#0d9488', light: '#ccfbf1', grad: 'linear-gradient(135deg, #0d9488, #14b8a6)' }, 
+        orange: { main: '#ea580c', light: '#ffedd5', grad: 'linear-gradient(135deg, #ea580c, #f97316)' },
+        rose: { main: '#e11d48', light: '#ffe4e6', grad: 'linear-gradient(135deg, #e11d48, #f43f5e)' },
+        bw: { main: '#374151', light: '#f3f4f6', grad: 'linear-gradient(135deg, #4b5563, #1f2937)' },
+        mix: { main: '#4f46e5', light: '#e0e7ff', grad: 'linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6)' }
+      };
+      
+      const sel = themes[theme] || themes.blue;
+      root.style.setProperty('--theme-main', sel.main); 
+      root.style.setProperty('--theme-light', sel.light);
+      root.style.setProperty('--theme-gradient', sel.grad);
+    }
+
+    function createOptionHtml(letter, text) {
+      if (!text || String(text).trim() === '') return '';
+      return `<div class="option"><b>${letter}</b><span>${safe(text)}</span></div>`;
+    }
+
+    function createCoverPage(meta, totalQuestions) {
+      const page = document.createElement('div');
+      page.className = 'a4-page cover-page';
+      page.innerHTML = `
+        <div class="cover-bg-shape"></div><div class="cover-bg-shape2"></div>
+        <div class="cover-content">
+          <div>
+            <div class="cover-top">
+              <div class="cover-label">Premium Master File</div>
+              <h1 class="cover-title">${safe(meta.brand)}</h1>
+              <h2 class="cover-subtitle">🎓 Class ${safe(meta.className)} • ${safe(meta.subject)}</h2>
+            </div>
+            <div class="cover-grid">
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="info-card"><h3>📖 Chapter Name</h3><p>${safe(meta.chapter)}</p></div>
+                <div class="info-card"><h3>📝 Set Details</h3><p>${safe(meta.setName)}<br><span style="font-size:14px; color:var(--text-muted);">Total MCQs: ${totalQuestions}</span></p></div>
+              </div>
+              <div class="toc-box">
+                <h3>📌 Table of Contents</h3>
+                <ul class="toc-list">
+                  <li>Document Overview & Syllabus</li>
+                  <li>Handwritten Style Practice Set</li>
+                  <li>Detailed Answer Key & Solutions</li>
+                  <li>App Download Instructions</li>
+                </ul>
+              </div>
+            </div>
+            <div style="margin-top:24px; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e5e7eb;">
+              <h3 style="font-size:14px; text-transform:uppercase; color:var(--text-muted); margin: 0 0 8px 0;">Executive Summary</h3>
+              <p style="font-size:15px; line-height:1.6; margin: 0;">${safe(meta.summaryText)}</p>
+            </div>
+          </div>
+          <div class="cover-footer">
+            <div class="qr-container">
+              <div id="cover-qr-placeholder"></div>
+              <div class="qr-text">
+                <h4>Unlock Free Live Tests!</h4>
+                <p>Play Store Search: <b style="color:var(--theme-main);">${safe(meta.searchText)}</b></p>
+              </div>
+            </div>
+            <div style="font-size:13px; font-weight:700; color:#9ca3af; text-align:right;">Made with ❤️ for Students<br>100% NCERT Pattern</div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => { const qrTarget = page.querySelector('#cover-qr-placeholder'); if (qrTarget) { new QRCode(qrTarget, { text: meta.downloadUrl, width: 88, height: 88, colorDark: "#111827", colorLight: "#ffffff" }); } }, 0);
+      return page;
+    }
+
+    function createContentPage(meta, pageNo, isAnswerKey = false) {
+      const page = document.createElement('div');
+      page.className = 'a4-page notebook';
+      const containerClass = isAnswerKey ? "answer-columns" : "question-columns";
+      
+      page.innerHTML = `
+        <div class="watermark-box">${safe(meta.brand)}<br>PREMIUM</div>
+        <div class="page-content">
+          <div class="header-card">
+            <div class="header-brand">
+              <h2>${safe(meta.brand)}</h2>
+              <p>${isAnswerKey ? "💡 SOLUTIONS KEY" : "📝 PRACTICE PAPER"}</p>
+            </div>
+            <div class="header-text">
+              <h3>${safe(meta.subject)} • Class ${safe(meta.className)}</h3>
+              <p>${safe(meta.chapter)}</p>
+            </div>
+            <div class="header-qr-box">
+              <div class="page-qr-placeholder"></div>
+              <span>Scan App</span>
+            </div>
+          </div>
+          <div class="${containerClass}"></div>
+        </div>
+        <div class="page-footer"><span>🔍 Search App: ${safe(meta.searchText)}</span><span>Page ${pageNo}</span></div>
+      `;
+      
+      setTimeout(() => { 
+        const qrTarget = page.querySelector('.page-qr-placeholder'); 
+        if (qrTarget) { 
+          new QRCode(qrTarget, { 
+            text: meta.downloadUrl, 
+            width: 44, height: 44, 
+            colorDark: "#111827", colorLight: "#ffffff" 
+          }); 
+        } 
+      }, 0);
+
+      return page;
+    }
+    
+    function createEndPage(meta, pageNo) {
+      const page = document.createElement('div');
+      page.className = 'a4-page notebook';
+      page.innerHTML = `
+        <div class="watermark-box">${safe(meta.brand)}</div>
+        <div class="end-page-content">
+          <div class="end-page-bg"></div>
+          <div style="font-size: 90px; margin-bottom: 20px;">🎓</div>
+          <h1 style="font-size: 48px; color: var(--theme-main); margin: 0 0 12px 0; font-weight: 900;">${safe(meta.brand)}</h1>
+          <p style="font-size: 28px; color: #374151; font-family: var(--font-content); margin-bottom: 40px; font-weight: 700;">Aapki tayyari ko de nayi udaan!</p>
+          <div style="background: #fff; padding: 28px; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 2px solid var(--theme-light); display: inline-block;">
+            <div id="end-qr-placeholder"></div>
+          </div>
+          <p style="margin-top: 36px; font-size: 22px; color: #111827; font-weight: 800;">Scan karke free me App Download karein</p>
+          <div style="margin-top: 12px; background: var(--theme-light); color: var(--theme-main); padding: 12px 24px; border-radius: 99px; font-size: 18px; font-weight: 800;">
+            Play Store Search: ${safe(meta.searchText)}
+          </div>
+        </div>
+        <div class="page-footer"><span>✨ Powered by ${safe(meta.brand)}</span><span>Page ${pageNo}</span></div>
+      `;
+      setTimeout(() => { const qrTarget = page.querySelector('#end-qr-placeholder'); if (qrTarget) { new QRCode(qrTarget, { text: meta.downloadUrl, width: 220, height: 220, colorDark: "#111827" }); } }, 0);
+      return page;
+    }
+
+    function createQuestionBlock(item, index, selectedTheme) {
+      const block = document.createElement('div');
+      
+      const colorClass = selectedTheme === 'mix' 
+        ? themeList[index % themeList.length] 
+        : `theme-${selectedTheme}`;           
+
+      block.className = `mcq-block ${colorClass}`;
+      
+      const aText = safe(item.a || item.optionA || ''); const bText = safe(item.b || item.optionB || ''); const cText = safe(item.c || item.optionC || ''); const dText = safe(item.d || item.optionD || '');
+      const maxLen = Math.max(aText.length, bText.length, cText.length, dText.length);
+      const gridClass = maxLen > 25 ? "options single-col" : "options double-col";
+
+      block.innerHTML = `
+        <div class="q-top"><span class="q-num">Q${index + 1}.</span> <span class="q-theme-badge">Multiple Choice</span></div>
+        <div class="question">${safe(item.q || item.question || '')}</div>
+        <div class="${gridClass}">
+          ${createOptionHtml('A', aText)} ${createOptionHtml('B', bText)} ${createOptionHtml('C', cText)} ${createOptionHtml('D', dText)}
+        </div>
+      `;
+      return block;
+    }
+
+    function createAnswerBlock(item, index, selectedTheme) {
+      const block = document.createElement('div');
+      
+      const colorClass = selectedTheme === 'mix' 
+        ? themeList[index % themeList.length] 
+        : `theme-${selectedTheme}`;
+
+      block.className = `ans-block ${colorClass}`;
+      block.innerHTML = `
+        <div class="ans-top"><b>Question ${index + 1}.</b> <span class="ans-text">Ans: ${safe(item.ans || item.answer || '')}</span></div>
+        <div class="exp-content">${safe(item.explanation || 'Refer to text.')}</div>
+      `;
+      return block;
+    }
+
+    async function renderPages(data, wrapper) {
+      try {
+        const meta = getMeta();
+        applyTheme(meta.theme);
+        
+        wrapper.innerHTML = '';
+        stagingArea.innerHTML = '';
+        if (!data.length) { wrapper.innerHTML = `<div class="empty-state"><h2>No Data</h2><p>Please load some data</p></div>`; statsChip.textContent = `0 Qs`; return; }
+        
+        statsChip.textContent = `${data.length} Qs`;
+        showToast("Generating Pages... Please wait");
+
+        const qBlocksRaw = [];
+        const aBlocksRaw = [];
+        
+        data.forEach((item, i) => {
+          let qb = createQuestionBlock(item, i, meta.theme);
+          let ab = createAnswerBlock(item, i, meta.theme);
+          
+          stagingArea.appendChild(qb);
+          stagingArea.appendChild(ab);
+          qBlocksRaw.push(qb);
+          aBlocksRaw.push(ab);
+        });
+
+        if (window.renderMathInElement) {
+          renderMathInElement(stagingArea, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false });
+        }
+
+        await new Promise(r => setTimeout(r, 500));
+
+        wrapper.appendChild(createCoverPage(meta, data.length));
+        let contentPages = [], pageNo = 1;
+
+        let currentPage = createContentPage(meta, pageNo, false);
+        let qContainer = currentPage.querySelector('.question-columns');
+        wrapper.appendChild(currentPage);
+        contentPages.push(currentPage);
+        let qsOnPage = 0;
+
+        for (let i = 0; i < qBlocksRaw.length; i++) {
+            let block = qBlocksRaw[i];
+            
+            if (qsOnPage >= 15) {
+                pageNo++;
+                currentPage = createContentPage(meta, pageNo, false);
+                qContainer = currentPage.querySelector('.question-columns');
+                wrapper.appendChild(currentPage); contentPages.push(currentPage);
+                qsOnPage = 0;
+            }
+
+            qContainer.appendChild(block);
+            qsOnPage++;
+
+            qContainer.offsetHeight; // Measure
+
+            if (qContainer.scrollHeight > qContainer.clientHeight + 2) {
+                qContainer.removeChild(block); 
+                pageNo++;
+                currentPage = createContentPage(meta, pageNo, false);
+                qContainer = currentPage.querySelector('.question-columns');
+                qContainer.appendChild(block); 
+                wrapper.appendChild(currentPage); contentPages.push(currentPage);
+                qsOnPage = 1;
+            }
+        }
+
+        // PAGINATE ANSWERS
+        pageNo++;
+        let ansPage = createContentPage(meta, pageNo, true);
+        let ansContainer = ansPage.querySelector('.answer-columns');
+        wrapper.appendChild(ansPage); contentPages.push(ansPage);
+
+        for (let i = 0; i < aBlocksRaw.length; i++) {
+            let block = aBlocksRaw[i];
+            ansContainer.appendChild(block);
+            
+            if (ansContainer.scrollHeight > ansContainer.clientHeight + 2) {
+                ansContainer.removeChild(block); 
+                pageNo++;
+                ansPage = createContentPage(meta, pageNo, true);
+                ansContainer = ansPage.querySelector('.answer-columns');
+                ansContainer.appendChild(block); 
+                wrapper.appendChild(ansPage); contentPages.push(ansPage);
+            }
+        }
+        
+        // END PAGE
+        pageNo++;
+        let endPage = createEndPage(meta, pageNo);
+        wrapper.appendChild(endPage);
+        contentPages.push(endPage);
+
+        contentPages.forEach((p, i) => {
+          const footer = p.querySelector('.page-footer span:last-child');
+          footer.textContent = `Page ${i + 1} of ${contentPages.length}`;
+        });
+        
+        stagingArea.innerHTML = ''; 
+      } catch (e) { alert("Render error. JSON format check karein."); console.error(e); }
+    }
+
+    function renderCurrent() { if(uploadedData.length) renderPages(uploadedData, pdfWrapper); }
+
+    function loadSampleData() {
+      const sample = [];
+      for (let i = 1; i <= 30; i++) {
+        sample.push({
+          q: `Sample Question ${i}. Which option is **NOT** correct? Formula: $x = \\frac{1}{2}$`,
+          a: "Chhota Option A",
+          b: "**Important** Option B", c: "Option C", d: "Inme se koi nahi", ans: "A", 
+          explanation: `Question ${i} ka explanation. Test for **Bold Highlights**.`
+        });
+      }
+      uploadedData = sample; renderPages(uploadedData, pdfWrapper); showToast("30 Demo Questions Loaded");
+    }
+
+    function downloadSampleJson() {
+      alert('Format Needed:\n[\n {\n  "q": "Question?",\n  "a": "Opt A",\n  "b": "Opt B",\n  "c": "Opt C",\n  "d": "Opt D",\n  "ans": "A",\n  "explanation": "Exp"\n }\n]');
+    }
+
+    async function printPDF() { if (!uploadedData.length) return; await renderPages(uploadedData, pdfWrapper); window.print(); }
+
+    async function downloadPDF() {
+      if (!uploadedData.length) { alert("No data to export."); return; }
+      showToast("Generating Premium Print-Ready PDF...");
+      
+      downloadStage.innerHTML = ''; 
+      downloadStage.style.visibility = 'hidden'; 
+      downloadStage.style.display = 'block'; 
+
+      await renderPages(uploadedData, downloadStage); 
+      
+      const opt = {
+        margin: 0, filename: 'Premium_Handwritten_Mock_Test.pdf', image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 3, useCORS: true, letterRendering: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] } 
+      };
+      
+      try {
+        await html2pdf().set(opt).from(downloadStage).save(); 
+        showToast("PDF Downloaded Successfully!");
+      } catch (error) { alert("Export failed."); } 
+      finally { downloadStage.innerHTML = ''; }
+    }
+  </script>
+</body>
+</html>
