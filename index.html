@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@300;400;700&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -27,8 +27,18 @@
       --theme-dark:#2f4661;
       --theme-gradient:linear-gradient(135deg,#3f57c4,#4f66d4);
 
+      /* UI Font */
       --font-ui:'Inter',sans-serif;
+      
+      /* Dynamic Content Font */
       --font-content:'Kalam',sans-serif;
+
+      /* Dynamic Font Sizes */
+      --fz-table: 13px;
+      --fz-q: 15px;
+      --fz-opt: 13px;
+      --fz-ans-title: 14px;
+      --fz-ans-text: 13px;
     }
 
     *{box-sizing:border-box}
@@ -184,7 +194,7 @@
     }
 
     .field textarea{
-      min-height:85px;
+      min-height:75px;
       resize:vertical;
       font-family:var(--font-content);
     }
@@ -211,7 +221,7 @@
     }
 
     .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .btn-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .btn-col{display:grid;grid-template-columns:1fr;gap:10px}
 
     .btn{
       border:none;
@@ -242,6 +252,11 @@
     .btn-tonal{
       background:#eef2f7;
       color:#475569;
+    }
+
+    .btn-success{
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
     }
 
     .preview-header{
@@ -323,22 +338,22 @@
 
     .page-watermark{
       position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-35deg);
       pointer-events:none;
-      z-index:1;
-      font-size:64px;
+      z-index:9999;
+      font-size:80px; 
       font-weight:900;
-      color:rgba(48,73,184,.06);
-      transform:rotate(-32deg);
+      color:var(--theme-main); 
+      opacity: 0.05; 
       text-transform:uppercase;
-      letter-spacing:3px;
+      letter-spacing:4px;
       text-align:center;
       line-height:1.2;
       font-family:var(--font-ui);
-      white-space:pre-line;
+      white-space:nowrap;
+      width: 150%;
     }
 
     .page-content{
@@ -351,177 +366,213 @@
       overflow:hidden;
     }
 
+    /* --- PREMIUM COVER PAGE STYLES --- */
     .cover-page{
-      background:#fff;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-bg) 100%);
       overflow:hidden;
     }
 
-    .cover-shape-1{
+    .cover-blob-1{
       position:absolute;
-      top:-40px;
-      right:-60px;
-      width:260px;
-      height:260px;
+      top:-120px;
+      right:-80px;
+      width:450px;
+      height:450px;
       background:var(--theme-gradient);
-      opacity:.15;
+      opacity:0.1;
       border-radius:50%;
+      z-index:1;
     }
 
-    .cover-shape-2{
+    .cover-blob-2{
       position:absolute;
-      left:-50px;
-      bottom:-60px;
-      width:220px;
-      height:220px;
+      bottom:10%;
+      left:-150px;
+      width:350px;
+      height:350px;
       background:var(--theme-main);
-      opacity:.08;
+      opacity:0.06;
       border-radius:50%;
+      z-index:1;
     }
 
     .cover-diagonal{
       position:absolute;
-      top:28px;
-      right:-65px;
-      width:240px;
+      top:35px;
+      right:-70px;
+      width:260px;
       text-align:center;
-      padding:8px 0;
+      padding:10px 0;
       background:var(--theme-gradient);
       color:#fff;
       transform:rotate(35deg);
-      font-size:13px;
+      font-size:14px;
       font-weight:900;
-      letter-spacing:.5px;
-      box-shadow:var(--shadow-sm);
+      letter-spacing:1px;
+      box-shadow:var(--shadow-md);
+      z-index: 5;
     }
 
     .cover-content{
       position:relative;
-      z-index:2;
+      z-index:3;
       height:100%;
       display:flex;
       flex-direction:column;
       justify-content:space-between;
-      padding:20mm 16mm 16mm 16mm;
+      padding:22mm 16mm 16mm 16mm;
     }
 
-    .cover-top{
-      border-bottom:4px solid var(--theme-light);
-      padding-bottom:20px;
+    .cover-hero{
+      text-align: center;
+      margin-bottom: 24px;
     }
 
     .cover-badge{
-      display:inline-block;
-      background:var(--theme-main);
-      color:#fff;
-      padding:8px 14px;
+      display:inline-flex;
+      align-items: center;
+      gap: 6px;
+      background:var(--theme-light);
+      color:var(--theme-main);
+      padding:8px 18px;
       border-radius:999px;
-      font-size:12px;
+      font-size:13px;
       font-weight:900;
       text-transform:uppercase;
-      margin-bottom:18px;
-      letter-spacing:.6px;
+      margin-bottom:16px;
+      letter-spacing:1px;
+      border: 2px solid var(--theme-main);
     }
 
     .cover-title{
-      margin:0 0 8px 0;
-      font-size:34px;
-      line-height:1.15;
+      margin:0 0 12px 0;
+      font-size:44px;
+      line-height:1.2;
       font-weight:900;
-      color:#0f172a;
+      color:var(--theme-dark);
       font-family:var(--font-content);
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
     }
 
-    .cover-subtitle{
-      margin:0;
-      font-size:18px;
-      color:var(--theme-main);
-      font-weight:800;
-      font-family:var(--font-content);
+    .cover-class-pill{
+      display: inline-block;
+      background: var(--theme-gradient);
+      color: white;
+      padding: 8px 24px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--font-content);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cover-message-box {
+      background: #ffffff;
+      border: 2px solid var(--theme-light);
+      border-left: 8px solid var(--theme-main);
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin: 10px 0 24px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      position: relative;
+    }
+    
+    .cover-message-box::before {
+      content: '💬';
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      font-size: 24px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid var(--theme-light);
+    }
+
+    .cover-message-box p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #334155;
+      font-weight: 700;
+      font-family: var(--font-content);
     }
 
     .cover-grid{
       display:grid;
       grid-template-columns:1fr 1fr;
       gap:16px;
-      margin:20px 0;
+      margin: 0 0 24px 0;
     }
 
     .info-card{
+      display: flex;
+      align-items: center;
+      gap: 14px;
       background:#fff;
-      border:2px solid var(--theme-light);
+      border:none;
       border-radius:16px;
-      padding:18px;
-      box-shadow:var(--shadow-sm);
+      padding:16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      border-bottom: 3px solid var(--theme-light);
     }
 
-    .info-card h3{
-      margin:0 0 8px 0;
-      font-size:12px;
+    .info-card-icon {
+      font-size: 26px;
+      background: var(--theme-light);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .info-card-content h3{
+      margin:0 0 4px 0;
+      font-size:11px;
       text-transform:uppercase;
       color:#64748b;
       font-weight:900;
+      letter-spacing: 0.5px;
     }
 
-    .info-card p{
+    .info-card-content p{
       margin:0;
-      font-size:18px;
+      font-size:16px;
       font-weight:800;
       color:#0f172a;
       font-family:var(--font-content);
-      line-height:1.35;
-    }
-
-    .toc-box{
-      background:var(--theme-light);
-      border-left:6px solid var(--theme-main);
-      border-radius:14px;
-      padding:18px 20px;
-      margin-top:4px;
-    }
-
-    .toc-box h3{
-      margin:0 0 12px 0;
-      font-size:16px;
-      color:var(--theme-main);
-      font-weight:900;
-      font-family:var(--font-content);
-    }
-
-    .toc-list{
-      margin:0;
-      padding-left:18px;
-      font-size:14px;
-      line-height:1.9;
-      color:#334155;
-      font-weight:700;
-      font-family:var(--font-content);
+      line-height:1.2;
     }
 
     .cover-footer{
       display:flex;
       justify-content:space-between;
       align-items:center;
-      gap:18px;
-      background:#f8fafc;
-      border:2px dashed #dbe4ef;
-      border-radius:16px;
-      padding:18px;
+      gap:20px;
+      background:#fff;
+      border:2px solid var(--theme-light);
+      border-radius:20px;
+      padding:16px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .cover-brand-box{flex:1}
 
     .cover-brand-box h4{
-      margin:0 0 8px 0;
+      margin:0 0 6px 0;
       font-size:22px;
       font-weight:900;
-      color:#0f172a;
+      color:var(--theme-dark);
       font-family:var(--font-content);
     }
 
     .cover-brand-box p{
       margin:0;
       font-size:14px;
-      line-height:1.6;
+      line-height:1.5;
       color:#475569;
       font-family:var(--font-content);
       font-weight:600;
@@ -530,26 +581,29 @@
     .cover-qr-wrap{
       display:flex;
       align-items:center;
-      gap:14px;
+      gap:16px;
       flex-shrink:0;
+      background: var(--theme-light);
+      padding: 10px;
+      border-radius: 16px;
     }
 
     #cover-qr-placeholder{
-      width:92px;
-      height:92px;
+      width:75px;
+      height:75px;
       background:#fff;
-      border-radius:12px;
-      padding:6px;
+      border-radius:10px;
+      padding:5px;
       box-shadow:var(--shadow-sm);
       flex-shrink:0;
     }
 
     .qr-note{
-      max-width:150px;
+      max-width:130px;
       font-size:12px;
-      color:#334155;
-      line-height:1.5;
-      font-weight:700;
+      color:var(--theme-main);
+      line-height:1.4;
+      font-weight:800;
       font-family:var(--font-content);
     }
 
@@ -557,12 +611,12 @@
       position:absolute;
       top:12mm;
       right:12mm;
-      width:58px;
-      min-height:70px;
+      width:92px;
+      min-height:108px;
       background:#fff;
       border:1.5px solid #d7dee8;
       border-radius:10px;
-      padding:4px;
+      padding:5px;
       box-shadow:0 2px 8px rgba(0,0,0,.06);
       z-index:4;
       display:flex;
@@ -572,13 +626,13 @@
     }
 
     .page-qr{
-      width:46px;
-      height:46px;
+      width:80px;
+      height:80px;
     }
 
     .page-qr-label{
-      margin-top:3px;
-      font-size:7px;
+      margin-top:4px;
+      font-size:9px;
       line-height:1.15;
       font-weight:900;
       color:#3049b8;
@@ -592,7 +646,7 @@
       color:#fff;
       font-size:18px;
       font-weight:900;
-      padding:11px 72px 11px 16px;
+      padding:11px 110px 11px 16px;
       border-radius:8px;
       margin-bottom:10px;
       box-shadow:var(--shadow-sm);
@@ -624,7 +678,7 @@
       width:100%;
       border-collapse:collapse;
       table-layout:fixed;
-      font-size:13px;
+      font-size:var(--fz-table);
       font-family:var(--font-content);
     }
 
@@ -737,7 +791,7 @@
 
     .q-text{
       color:#1f2937;
-      font-size:15px;
+      font-size:var(--fz-q);
       font-weight:800;
       line-height:1.45;
       margin-bottom:8px;
@@ -752,7 +806,7 @@
     .q-opt{
       padding:6px 8px;
       border-radius:8px;
-      font-size:13px;
+      font-size:var(--fz-opt);
       line-height:1.3;
       font-weight:700;
     }
@@ -784,7 +838,7 @@
       color:#3049b8;
       font-weight:900;
       margin-bottom:6px;
-      font-size:14px;
+      font-size:var(--fz-ans-title);
       font-family:var(--font-content);
     }
 
@@ -792,14 +846,14 @@
       font-weight:900;
       color:#0f766e;
       margin-bottom:6px;
-      font-size:13px;
+      font-size:var(--fz-ans-text);
       font-family:var(--font-content);
     }
 
     .answer-text{
       color:#374151;
       line-height:1.55;
-      font-size:13px;
+      font-size:var(--fz-ans-text);
       font-weight:700;
       font-family:var(--font-content);
     }
@@ -835,17 +889,220 @@
       font-family:var(--font-ui);
     }
 
+    .end-page{
+      background: linear-gradient(135deg, var(--theme-light), #fff);
+    }
+
+    .end-content{
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      height:100%;
+      text-align:center;
+      padding: 0 40px;
+    }
+
+    .end-title{
+      font-size:42px;
+      font-weight:900;
+      color:var(--theme-main);
+      margin: 0 0 16px 0;
+      font-family:var(--font-content);
+      line-height: 1.2;
+    }
+
+    .end-subtitle{
+      font-size:22px;
+      font-weight:700;
+      color:#374151;
+      margin: 0 0 40px 0;
+      line-height:1.6;
+      font-family:var(--font-content);
+    }
+
+    .end-qr-wrap{
+      background:#fff;
+      padding:24px;
+      border-radius:24px;
+      box-shadow:var(--shadow-md);
+      border:4px solid var(--theme-main);
+      margin-bottom:32px;
+    }
+
+    .end-qr{
+      width:180px;
+      height:180px;
+    }
+
+    .end-cta{
+      font-size:20px;
+      font-weight:900;
+      color:#fff;
+      background:var(--theme-gradient);
+      padding:14px 40px;
+      border-radius:999px;
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+      font-family:var(--font-ui);
+      letter-spacing: 0.5px;
+    }
+
+    .end-features{
+      display:flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap:16px;
+      margin-top:40px;
+    }
+
+    .end-feature-chip{
+      background:#fff;
+      border:2px solid var(--theme-main);
+      color:var(--theme-main);
+      padding:10px 20px;
+      border-radius:12px;
+      font-weight:800;
+      font-size:16px;
+      font-family:var(--font-content);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* --- OMR SHEET STYLES (BIHAR BOARD FORMAT) --- */
+    .omr-page {
+      background: #fff;
+      font-family: 'Arial', sans-serif;
+      padding: 12mm;
+    }
+
+    .omr-header {
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+    }
+
+    .omr-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .omr-subtitle {
+      font-size: 14px;
+      margin: 5px 0 0 0;
+      color: #333;
+    }
+
+    .omr-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .omr-detail-box {
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid #000;
+      padding: 8px;
+    }
+
+    .omr-detail-box span {
+      display: block;
+      margin-top: 20px;
+      border-bottom: 1px dashed #000;
+    }
+
+    .omr-instructions {
+      border: 1px solid #000;
+      padding: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .omr-instructions h4 {
+      margin: 0 0 5px 0;
+      font-size: 13px;
+      text-decoration: underline;
+    }
+    
+    .omr-instructions p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .omr-grid-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .omr-column {
+      flex: 1;
+    }
+
+    .omr-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .omr-qno {
+      width: 25px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: right;
+      margin-right: 8px;
+    }
+
+    .omr-options {
+      display: flex;
+      gap: 5px;
+    }
+
+    .omr-bubble {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #000;
+    }
+
+    .omr-footer-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 10px;
+    }
+
+    .sig-box {
+      text-align: center;
+      width: 200px;
+      border-top: 1px solid #000;
+      padding-top: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* --- FIXED HIDDEN DOWNLOAD CSS (No opacity:0) --- */
     .hidden-download-stage{
       position:absolute;
-      left:-9999px;
+      left:0;
       top:0;
       width:210mm;
       background:#fff;
-      z-index:-1;
-      opacity:0;
-      pointer-events:none;
-      visibility:visible !important;
-      display:block !important;
+      z-index:-9999;
+      display:none; /* Kept hidden, shown only during JS execution */
     }
 
     @media print{
@@ -887,6 +1144,11 @@
         -webkit-print-color-adjust:exact !important;
         print-color-adjust:exact !important;
       }
+      
+      .omr-bubble {
+        border: 1px solid #000 !important;
+        color: #000 !important;
+      }
     }
 
     @media (max-width:1100px){
@@ -920,7 +1182,7 @@
       </div>
 
       <div class="panel-section">
-        <h2 class="section-title">Template</h2>
+        <h2 class="section-title">Template & Styling</h2>
         <div class="field">
           <label>Choose Template</label>
           <select id="templateSelect">
@@ -929,10 +1191,40 @@
           </select>
           <div class="help-chip">Template 2 me last pages par correct answer + explanation aayega.</div>
         </div>
+        
+        <div class="field">
+          <label>Font Style (फ़ॉन्ट शैली)</label>
+          <select id="fontFamilySelect">
+            <option value="Kalam" selected>Kalam (हस्तलिपि / Handwriting)</option>
+            <option value="Noto Sans Devanagari">Noto Sans (स्पष्ट / Standard)</option>
+            <option value="Mukta">Mukta (आधुनिक / Modern)</option>
+            <option value="Hind">Hind (प्रोफेशनल / Professional)</option>
+            <option value="Tiro Devanagari Hindi">Tiro (पारंपरिक / Serif)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Font Size (फ़ॉन्ट आकार)</label>
+          <select id="fontSizeSelect">
+            <option value="small">Small (छोटा)</option>
+            <option value="medium" selected>Medium (सामान्य - Default)</option>
+            <option value="large">Large (बड़ा)</option>
+            <option value="xlarge">Extra Large (बहुत बड़ा)</option>
+          </select>
+        </div>
       </div>
 
       <div class="panel-section">
         <h2 class="section-title">Document Details</h2>
+        <div class="field">
+          <label>Front Page Message (संदेश)</label>
+          <textarea id="frontMessageInput">प्रिय विद्यार्थी, यह प्रैक्टिस सेट आपकी सफलता के लिए तैयार किया गया है। हर एक प्रश्न को ध्यान से पढ़ें और परीक्षा में अपना सर्वश्रेष्ठ प्रदर्शन करें!</textarea>
+          <div class="help-chip">यह संदेश PDF के सबसे पहले पेज पर दिखेगा।</div>
+        </div>
+        <div class="field">
+          <label>Watermark Text (वॉटरमार्क)</label>
+          <input type="text" id="watermarkInput" value="MOCK TEST PDF" />
+        </div>
         <div class="field">
           <label>Class / Grade</label>
           <input type="text" id="classInput" value="10" />
@@ -980,11 +1272,11 @@
       </div>
 
       <div class="panel-section">
-        <h2 class="section-title">Final Actions</h2>
-        <div class="btn-row-3">
-          <button class="btn btn-secondary" onclick="renderCurrent()">Render</button>
-          <button class="btn btn-tonal" onclick="printPDF()">Print</button>
-          <button class="btn btn-primary" onclick="downloadPDF()">Export PDF</button>
+        <h2 class="section-title">Export (फ़ाइनल आउटपुट)</h2>
+        <div class="btn-col">
+          <button class="btn btn-secondary" onclick="renderCurrent()">1. Preview / Update (देखें)</button>
+          <button class="btn btn-success" onclick="printPDF()">2. Print / Save PDF (Best HD Quality)</button>
+          <button class="btn btn-primary" onclick="downloadPDF()">3. Download Image PDF</button>
         </div>
       </div>
     </aside>
@@ -994,7 +1286,7 @@
         <h2 class="preview-title">Live A4 Document</h2>
         <div style="display:flex; gap:12px; align-items:center;">
           <div class="stats-chip" id="statsChip">0 Questions</div>
-          <button class="btn btn-primary" onclick="downloadPDF()">Download PDF</button>
+          <button class="btn btn-success" onclick="printPDF()">Save PDF</button>
         </div>
       </div>
 
@@ -1019,7 +1311,18 @@
       setName: '100 महत्वपूर्ण बहुविकल्पीय प्रश्न (MCQs)',
       summary: 'Board exam preparation ke liye chapter-wise MCQ, notes, PYQ aur practice set. Scan karke Play Store par app search karein.',
       theme: 'blue',
-      template: 'table'
+      template: 'table',
+      fontSize: 'medium',
+      fontFamily: 'Kalam',
+      watermark: 'MOCK TEST PDF',
+      frontMessage: 'प्रिय विद्यार्थी, यह प्रैक्टिस सेट आपकी सफलता के लिए तैयार किया गया है। हर एक प्रश्न को ध्यान से पढ़ें और परीक्षा में अपना सर्वश्रेष्ठ प्रदर्शन करें!'
+    };
+
+    const fontScales = {
+      small: { table: '11px', q: '13px', opt: '11px', ansTitle: '12px', ansText: '11px' },
+      medium: { table: '13px', q: '15px', opt: '13px', ansTitle: '14px', ansText: '13px' },
+      large: { table: '16px', q: '18px', opt: '16px', ansTitle: '17px', ansText: '16px' },
+      xlarge: { table: '18px', q: '22px', opt: '18px', ansTitle: '19px', ansText: '18px' }
     };
 
     const jsonInput = document.getElementById('jsonFileInput');
@@ -1063,6 +1366,8 @@
       const searchText = document.getElementById('searchInput').value.trim() || brand;
 
       return {
+        frontMessageText: document.getElementById('frontMessageInput').value.trim() || DEFAULTS.frontMessage,
+        watermarkText: document.getElementById('watermarkInput').value.trim() || DEFAULTS.watermark,
         className: document.getElementById('classInput').value.trim() || DEFAULTS.className,
         subject: document.getElementById('subjectInput').value.trim() || DEFAULTS.subject,
         chapter: document.getElementById('chapterInput').value.trim() || DEFAULTS.chapter,
@@ -1071,6 +1376,8 @@
         setName: document.getElementById('setInput').value.trim() || DEFAULTS.setName,
         theme: document.getElementById('themeSelect').value || DEFAULTS.theme,
         template: document.getElementById('templateSelect').value || DEFAULTS.template,
+        fontSize: document.getElementById('fontSizeSelect').value || DEFAULTS.fontSize,
+        fontFamily: document.getElementById('fontFamilySelect').value || DEFAULTS.fontFamily,
         summaryText: document.getElementById('summaryInput').value.trim() || DEFAULTS.summary,
         playStoreUrl: buildPlayStoreSearchUrl(searchText)
       };
@@ -1096,6 +1403,21 @@
       };
 
       document.body.classList.add(map[theme] || 'theme-blue');
+    }
+
+    function applyFontSize(size) {
+      const scale = fontScales[size] || fontScales['medium'];
+      const root = document.documentElement;
+      root.style.setProperty('--fz-table', scale.table);
+      root.style.setProperty('--fz-q', scale.q);
+      root.style.setProperty('--fz-opt', scale.opt);
+      root.style.setProperty('--fz-ans-title', scale.ansTitle);
+      root.style.setProperty('--fz-ans-text', scale.ansText);
+    }
+
+    function applyFontFamily(fontName) {
+      const root = document.documentElement;
+      root.style.setProperty('--font-content', `"${fontName}", sans-serif`);
     }
 
     function normalizeAns(ans) {
@@ -1125,7 +1447,7 @@
     }
 
     function createWatermarkHtml(meta) {
-      return `<div class="page-watermark">${plainText(meta.brand || 'Mock Test')}</div>`;
+      return `<div class="page-watermark">${safe(meta.watermarkText)}</div>`;
     }
 
     function createCoverPage(meta, totalQuestions) {
@@ -1138,45 +1460,51 @@
 
       page.innerHTML = `
         ${createWatermarkHtml(meta)}
-        <div class="cover-shape-1"></div>
-        <div class="cover-shape-2"></div>
+        <div class="cover-blob-1"></div>
+        <div class="cover-blob-2"></div>
         <div class="cover-diagonal">Premium Practice PDF</div>
 
         <div class="cover-content">
           <div>
-            <div class="cover-top">
-              <div class="cover-badge">Board Exam तैयारी</div>
+            <div class="cover-hero">
+              <div class="cover-badge">🌟 Premium Study Material</div>
               <h1 class="cover-title">${safe(meta.brand)}</h1>
-              <h2 class="cover-subtitle">कक्षा ${safe(meta.className)} • ${safe(meta.subject)}</h2>
+              <div class="cover-class-pill">कक्षा ${safe(meta.className)} • ${safe(meta.subject)}</div>
+            </div>
+
+            <div class="cover-message-box">
+              <p>${safe(meta.frontMessageText)}</p>
             </div>
 
             <div class="cover-grid">
               <div class="info-card">
-                <h3>Chapter Name</h3>
-                <p>${safe(meta.chapter)}</p>
+                <div class="info-card-icon">📖</div>
+                <div class="info-card-content">
+                  <h3>Chapter / अध्याय</h3>
+                  <p>${safe(meta.chapter)}</p>
+                </div>
               </div>
               <div class="info-card">
-                <h3>Set Details</h3>
-                <p>${safe(meta.setName)}</p>
+                <div class="info-card-icon">🎯</div>
+                <div class="info-card-content">
+                  <h3>Practice Set</h3>
+                  <p>${safe(meta.setName)}</p>
+                </div>
               </div>
               <div class="info-card">
-                <h3>Total Questions</h3>
-                <p>${totalQuestions}</p>
+                <div class="info-card-icon">📊</div>
+                <div class="info-card-content">
+                  <h3>Total Questions</h3>
+                  <p>${totalQuestions} MCQs</p>
+                </div>
               </div>
               <div class="info-card">
-                <h3>Template</h3>
-                <p>${safe(templateText)}</p>
+                <div class="info-card-icon">✨</div>
+                <div class="info-card-content">
+                  <h3>Format Style</h3>
+                  <p>${safe(templateText)}</p>
+                </div>
               </div>
-            </div>
-
-            <div class="toc-box">
-              <h3>इस PDF में क्या मिलेगा</h3>
-              <ol class="toc-list">
-                <li>Chapter-wise important MCQs</li>
-                <li>JSON aur CSV dono support</li>
-                <li>Har page par QR code</li>
-                <li>Template 2 me last pages par correct answer + explanation</li>
-              </ol>
             </div>
           </div>
 
@@ -1187,7 +1515,7 @@
             </div>
             <div class="cover-qr-wrap">
               <div id="cover-qr-placeholder"></div>
-              <div class="qr-note">Scan karke Play Store me app search karein</div>
+              <div class="qr-note">Play Store से ऐप डाउनलोड करने के लिए स्कैन करें ➔</div>
             </div>
           </div>
         </div>
@@ -1352,6 +1680,103 @@
       `;
     }
 
+    function createEndPage(meta, pageNo) {
+      const page = document.createElement('div');
+      page.className = 'a4-page end-page';
+
+      page.innerHTML = `
+        ${createWatermarkHtml(meta)}
+        
+        <div class="end-content">
+          <h1 class="end-title">🏆 तैयारी जीत की!</h1>
+          <p class="end-subtitle">बोर्ड परीक्षा में शानदार अंक प्राप्त करने और अपनी तैयारी को 100% पक्का करने के लिए आज ही <strong>${safe(meta.brand)}</strong> इंस्टॉल करें।</p>
+          
+          <div class="end-qr-wrap">
+            <div class="end-qr" id="end-qr-placeholder"></div>
+          </div>
+          
+          <div class="end-cta">Scan to Download App</div>
+          
+          <div class="end-features">
+            <div class="end-feature-chip">📝 Chapter-wise MCQs</div>
+            <div class="end-feature-chip">📘 Notes & PDF</div>
+            <div class="end-feature-chip">🎯 Practice Sets</div>
+            <div class="end-feature-chip">✨ 100% Free Practice</div>
+          </div>
+        </div>
+
+        <div class="page-footer" style="padding: 12mm;">
+          <span>Play Store Search - ${safe(meta.searchText)}</span>
+          <span>Page ${pageNo}</span>
+        </div>
+      `;
+
+      return page;
+    }
+
+    function createOMRPage(meta, totalQuestions) {
+      const page = document.createElement('div');
+      page.className = 'a4-page omr-page';
+
+      const totalOMR = 100;
+      const columns = 4;
+      const rowsPerCol = 25;
+      
+      let gridsHtml = '';
+      
+      for(let c = 0; c < columns; c++) {
+        let colHtml = '<div class="omr-column">';
+        for(let r = 1; r <= rowsPerCol; r++) {
+          const qNum = (c * rowsPerCol) + r;
+          colHtml += `
+            <div class="omr-row">
+              <div class="omr-qno">${qNum}.</div>
+              <div class="omr-options">
+                <div class="omr-bubble">A</div>
+                <div class="omr-bubble">B</div>
+                <div class="omr-bubble">C</div>
+                <div class="omr-bubble">D</div>
+              </div>
+            </div>
+          `;
+        }
+        colHtml += '</div>';
+        gridsHtml += colHtml;
+      }
+
+      page.innerHTML = `
+        <div class="omr-header">
+          <h1 class="omr-title">OMR ANSWER SHEET</h1>
+          <p class="omr-subtitle"></p>
+        </div>
+
+        <div class="omr-details">
+          <div class="omr-detail-box">Name of the Candidate: <span></span></div>
+          <div class="omr-detail-box">Roll Code: <span></span></div>
+          <div class="omr-detail-box">Roll Number: <span></span></div>
+          <div class="omr-detail-box">Subject Code / Name: <br><br><b>${safe(meta.subject)}</b></div>
+        </div>
+
+        <div class="omr-instructions">
+          <h4>INSTRUCTIONS FOR FILLING THE SHEET</h4>
+          <p>1. Use only Blue/Black Ball Point Pen to fill the circles.</p>
+          <p>2. Darken the circle completely. (Example: ⚫)</p>
+          <p>3. Do not use whitener/blade on the OMR sheet.</p>
+        </div>
+
+        <div class="omr-grid-container">
+          ${gridsHtml}
+        </div>
+
+        <div class="omr-footer-signatures">
+          <div class="sig-box">Signature of Candidate</div>
+          <div class="sig-box">Signature of Invigilator</div>
+        </div>
+      `;
+
+      return page;
+    }
+
     function mountQr(target, text, size) {
       if (!target) return;
       target.innerHTML = '';
@@ -1369,7 +1794,7 @@
 
     function mountAllPageQrs(wrapper, url) {
       wrapper.querySelectorAll('.page-qr').forEach(node => {
-        mountQr(node, url, 46);
+        mountQr(node, url, 80); 
       });
     }
 
@@ -1459,6 +1884,8 @@
 
         const meta = getMeta();
         applyTheme(meta.theme);
+        applyFontSize(meta.fontSize);
+        applyFontFamily(meta.fontFamily);
 
         const pages = [];
 
@@ -1527,6 +1954,7 @@
             const finalExpPage = createAnswerPage(meta, pageNo, expCurrent);
             wrapper.appendChild(finalExpPage);
             pages.push(finalExpPage);
+            pageNo++;
           }
 
           document.body.removeChild(tempRoot);
@@ -1589,11 +2017,22 @@
             const finalAnsPage = createAnswerPage(meta, pageNo, ansCurrent);
             wrapper.appendChild(finalAnsPage);
             pages.push(finalAnsPage);
+            pageNo++;
           }
 
           document.body.removeChild(tempRoot);
           document.body.removeChild(ansTempRoot);
         }
+
+        const endPage = createEndPage(meta, pageNo);
+        wrapper.appendChild(endPage);
+        pages.push(endPage);
+        pageNo++;
+        mountQr(endPage.querySelector('#end-qr-placeholder'), meta.playStoreUrl, 180);
+
+        const omrPage = createOMRPage(meta, data.length);
+        wrapper.appendChild(omrPage);
+        pages.push(omrPage);
 
         pages.forEach((page, idx) => {
           const footer = page.querySelector('.page-footer span:last-child');
@@ -1633,13 +2072,13 @@
           explanation: 'कार्बन की संयोजकता 4 होती है, इसलिए यह चार सहसंयोजक बंध बना सकता है।'
         },
         {
-          q: 'वायुमंडल में कार्बन डाइऑक्साइड की मात्रा कितनी है?',
-          a: '0.02%',
-          b: '0.03%',
-          c: '0.04%',
-          d: '0.1%',
-          ans: 'B',
-          explanation: 'NCERT के अनुसार वायुमंडल में CO₂ की मात्रा लगभग 0.03% बताई जाती है।'
+          q: 'हाइड्रोजन सल्फाइड (H₂S) गैस की गंध कैसी होती है?',
+          a: 'सड़े हुए अंडे जैसी',
+          b: 'मीठी',
+          c: 'तीखी',
+          d: 'गंधहीन',
+          ans: 'A',
+          explanation: 'हाइड्रोजन सल्फाइड (H₂S) एक रंगहीन गैस है जिसकी गंध सड़े हुए अंडे (rotten eggs) जैसी होती है।'
         }
       ];
 
@@ -1721,6 +2160,8 @@ q,a,b,c,d,ans,explanation`);
     });
 
     [
+      'frontMessageInput',
+      'watermarkInput',
       'classInput',
       'subjectInput',
       'chapterInput',
@@ -1729,7 +2170,9 @@ q,a,b,c,d,ans,explanation`);
       'setInput',
       'themeSelect',
       'summaryInput',
-      'templateSelect'
+      'templateSelect',
+      'fontSizeSelect',
+      'fontFamilySelect'
     ].forEach(id => {
       document.getElementById(id).addEventListener('change', () => {
         if (uploadedData.length) renderPages(uploadedData, pdfWrapper);
@@ -1764,27 +2207,31 @@ q,a,b,c,d,ans,explanation`);
         return;
       }
 
-      showToast('Generating PDF...');
+      showToast('Generating PDF... Please wait.');
 
       downloadStage.innerHTML = '';
       downloadStage.style.display = 'block';
-      downloadStage.style.visibility = 'visible';
-      downloadStage.style.opacity = '0';
 
       await renderPages(uploadedData, downloadStage);
-      await new Promise(resolve => setTimeout(resolve, 350));
+      
+      // Fixed scroll position bug
+      window.scrollTo(0, 0);
+      
+      await new Promise(resolve => setTimeout(resolve, 600));
 
       const meta = getMeta();
       const safeName = plainText(meta.chapter || 'MCQ_Set').replace(/[\\/:*?"<>|]+/g, '').trim() || 'MCQ_Set';
 
+      // Fixed: Reduced scale to 2 to prevent "Blank Page" crash on large documents
       const opt = {
         margin: 0,
         filename: `${safeName}.pdf`,
-        image: { type: 'jpeg', quality: 1 },
+        image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
-          scale: 2,
+          scale: 2, 
           useCORS: true,
           letterRendering: true,
+          scrollY: 0,
           backgroundColor: '#ffffff'
         },
         jsPDF: {
@@ -1800,8 +2247,9 @@ q,a,b,c,d,ans,explanation`);
         showToast('PDF Downloaded Successfully!');
       } catch (error) {
         console.error(error);
-        alert('Export failed.');
+        alert('Export failed. Please use the Print option for best quality.');
       } finally {
+        downloadStage.style.display = 'none';
         downloadStage.innerHTML = '';
       }
     }
